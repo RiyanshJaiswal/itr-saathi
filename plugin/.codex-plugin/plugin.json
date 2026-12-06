@@ -1,0 +1,42 @@
+{
+  "name": "itr-saathi",
+  "version": "1.1.0",
+  "description": "A beginner-first Indian income tax return filing companion with guided interviews, document reconciliation, year-specific official verification, tax computation and post-filing support. Includes lawful tax-saving planning.",
+  "author": {
+    "name": "Riyansh Jaiswal",
+    "email": "simran.shivhare16@gmail.com"
+  },
+  "keywords": [
+    "India",
+    "ITR",
+    "income tax",
+    "refund",
+    "TDS",
+    "Hindi",
+    "tax filing",
+    "tax saving",
+    "tax planning"
+  ],
+  "interface": {
+    "displayName": "ITR Saathi",
+    "shortDescription": "Apna tax, apne haath",
+    "longDescription": "Understand and prepare your Indian income tax return step by step in Hindi, Hinglish or English. Check year-specific official sources, reconcile documents, compare tax regimes, navigate the official portal, and review tax or refund estimates. Smart Tax Saver Mode identifies lawful, eligible tax benefits with clear assumptions. Independent educational guidance; no government affiliation, paid service or automated filing.",
+    "developerName": "Riyansh Jaiswal",
+    "category": "Finance",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Mera pehla ITR hai. Zero se step-by-step guide karo.",
+      "Mere documents check karke batao kaunsa ITR aur tax regime applicable hai.",
+      "Mera tax legally kam kaise ho sakta hai? Tax Saver Mode shuru karo."
+    ],
+    "websiteURL": "https://riyanshjaiswal.github.io/itr-saathi/",
+    "supportURL": "https://riyanshjaiswal.github.io/itr-saathi/support.html",
+    "privacyPolicyURL": "https://riyanshjaiswal.github.io/itr-saathi/privacy.html",
+    "termsOfServiceURL": "https://riyanshjaiswal.github.io/itr-saathi/terms.html",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png"
+  },
+  "skills": "./skills"
+}
