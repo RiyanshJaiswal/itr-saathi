@@ -1,0 +1,23 @@
+name: Validate public plugin ZIP
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugin/**'
+      - 'tools/build_submission.py'
+      - '.github/workflows/package.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and inspect ZIP
+        run: python3 tools/build_submission.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ITR-Saathi-public-v1.1.0
+          path: dist/ITR-Saathi-public-v1.1.0.zip
+          if-no-files-found: error
