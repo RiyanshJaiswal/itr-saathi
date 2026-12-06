@@ -28,7 +28,7 @@ def icon(path):
             check = (abs(y-(300+(x-190)*0.75)) < 10 and 180 < x < 245) or (abs(y-(350-(x-240)*0.8)) < 10 and 240 < x < 365)
             color = (128,229,218,255) if book else (255,255,255,255) if check else (17,43,67,255) if rounded else (0,0,0,0)
             pixels.extend(color)
-    data = b"\\x89PNG\\r\\n\\x1a\\n" + chunk(b"IHDR", struct.pack(">IIBBBBB",size,size,8,6,0,0,0)) + chunk(b"IDAT",zlib.compress(bytes(pixels),9)) + chunk(b"IEND",b"")
+    data = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB",size,size,8,6,0,0,0)) + chunk(b"IDAT",zlib.compress(bytes(pixels),9)) + chunk(b"IEND",b"")
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_bytes(data)
 
@@ -57,7 +57,7 @@ def validate(z):
     assert "skills/itr-guide/SKILL.md" in names and "skills/itr-guide/references/tax-saver.md" in names
     for field in ("logo","composerIcon"):
         name = listing[field].removeprefix("./")
-        assert name in names and z.read(name).startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+        assert name in names and z.read(name).startswith(b"\x89PNG\r\n\x1a\n")
         data = z.read(name)
         width,height = struct.unpack(">II",data[16:24])
         assert width >= 256 and height == width and len(data) <= 5*1024*1024
