@@ -1,0 +1,23 @@
+name: Publish validated submission ZIP
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-package.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and validate final ZIP
+        run: python3 tools/build_submission.py
+      - name: Verify public listing URLs
+        run: python3 tools/verify_site.py
+      - name: Publish ZIP in repository release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.1.0-public dist/ITR-Saathi-public-v1.1.0.zip --target "$GITHUB_SHA" --title "ITR Saathi public submission v1.1.0" --notes "Submission package. Repository Pages provide the public listing, support, privacy and terms URLs. Plugin review and publication on OpenAI Platform are separate."
