@@ -7,7 +7,7 @@ checks = {
     "": ["ITR Saathi", "Apna tax, apne haath", "Riyansh Jaiswal"],
     "support.html": ["Support", "simran.shivhare16@gmail.com"],
     "privacy.html": ["Privacy Policy", "12 months", "Riyansh Jaiswal"],
-    "terms.html": ["Terms of Service", "completely free", "Riyansh Jaiswal"],
+    "terms.html": ["Terms of Service", "no paid service", "Riyansh Jaiswal"],
     "assets/site.css": ["@media(max-width:700px)", ".grid"],
 }
 for path, phrases in checks.items():
