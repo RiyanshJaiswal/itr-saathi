@@ -1,0 +1,16 @@
+name: Verify public pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/verify_site.py'
+      - '.github/workflows/verify-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/verify_site.py
